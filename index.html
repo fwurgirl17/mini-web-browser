@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mini Web Browser</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  #url { width: 70%; padding: 8px; font-size: 16px; }
+  button { padding: 8px 15px; font-size: 16px; }
+  iframe { width: 100%; height: 80vh; margin-top: 15px; border: 1px solid #666; }
+</style>
+</head>
+<body>
+
+<h2>My Mini Web Browser</h2>
+
+<input id="url" type="text" placeholder="Enter website (example: https://example.com)">
+<button onclick="openSite()">Go</button>
+
+<iframe id="viewer"></iframe>
+
+<script>
+function openSite() {
+  let address = document.getElementById("url").value;
+
+  // Add https:// automatically if missing
+  if (!address.startsWith("http")) {
+    address = "https://" + address;
+  }
+
+  document.getElementById("viewer").src = address;
+}
+</script>
+
+</body>
+</html>
